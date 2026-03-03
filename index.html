@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>renderizacao-web</title>
+</head>
+
+<body id="topo">
+    <header>
+        <hr>
+        <h1>Portal Técnico - "Como os Browsers Renderizam Páginas Web"</h1>
+        <p></p>
+        <nav> <!--LINKS SEÇÕES-->
+            <ul>
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#noticia">Notícia</a></li>
+                <li><a href=" #contato">Contato</a></li>
+            </ul>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <!--SECTION NOTICIA PRINCIPAL-->
+        <section id="destaques">
+            <h2>Destaques</h2>
+            <article>
+                <header>
+                    <p>Notícia Principal</p>
+                </header>
+                <h2>Construção do <abbr title="Document Object Model">DOM</abbr></h2>
+
+                <p>
+                    A construção do DOM começa quando o navegador recebe o arquivo HTML. O
+                    parser HTML interpreta cada elemento, atributo e texto, convertendo-os em nós organizados em uma
+                    estrutura hierárquica em forma de árvore.
+
+                    Cada tag HTML se transforma em um objeto na memória do navegador. Essa árvore permite que scripts
+                    JavaScript manipulem dinamicamente o conteúdo, a estrutura e os atributos da página.
+
+                    O DOM representa a estrutura do documento, mas ainda não contém informações visuais de estilo.
+                </p>
+
+                <footer>
+                    Por Redação Portal Técnico &copy; | 02 de março de 2026
+                </footer>
+            </article>
+        </section>
+        <!--SECTION NOTICIA-->
+        <section id="noticia">
+            <hr>
+            <h2>Construção do <abbr title="CSS Object Model">CSSOM</abbr></h2>
+            <article>
+                <p>Enquanto o DOM é construído, o navegador também processa os arquivos CSS e cria o CSSOM.<br>
+                    O CSSOM é uma árvore que contém todas as regras de estilo aplicadas aos elementos do DOM.<br>Ele
+                    considera:<br>
+                </p>
+                <ul>
+                    <li>
+                        <strong>Seletores</strong><br>
+                    <li>
+                        <strong>Especificidade</strong><br>
+                    </li>
+                    <li>
+                        <strong>Herança</strong><br>
+                    </li>
+                    <li>
+                        <strong>Cascata</strong><br>
+                    </li>
+                </ul>
+                <p>
+                    Diferente do DOM, o CSSOM bloqueia a renderização até ser totalmente construído, pois o
+                    navegador
+                    precisa conhecer todos os estilos antes de calcular a aparência final dos elementos.<br>
+                    O CSSOM define como os elementos devem ser exibidos, mas não altera sua estrutura.
+                </p>
+                <blockquote cite="https://developer.mozilla.org/en-US/docs/Web/HTML">
+                    “O Document Object Model (DOM) é uma interface de programação para documentos HTML e XML. Ele
+                    representa a página de forma que programas possam alterar a estrutura, estilo e conteúdo do
+                    documento.”
+                </blockquote>
+            </article>
+            <hr>
+            <h2>Render Tree</h2>
+            <article>
+                <p>Após a construção do DOM e do CSSOM, o navegador combina ambos para formar a Render Tree.
+
+                    A Render Tree contém apenas os elementos visíveis na página.<br> Elementos com display: <mark>none,
+                        por
+                        exemplo, não são incluídos.</mark><br>Ela reúne:</p>
+                <ul>
+                    <li><strong>Estrutura (vinda do DOM)</strong></li>
+                    <li><strong>Estilo calculado (vindo do CSSOM)</strong></li>
+                </ul>
+                <figure>
+                    <picture>
+                        <picture>
+                            <source media="(min-width: 1200px)" srcset="gato.png">
+                            <img src="gato.png" alt="gato" width="600" height="400" loading="lazy">
+                        </picture>
+                    </picture>
+                    <figcaption>Gato</figcaption>
+                </figure>
+            </article>
+            <hr>
+        </section>
+        <!--SECTION CONTATO-->
+        <section id="contato">
+            <h2>CONTATO</h2>
+            <article>
+                <a href="#">sobre</a>
+            </article>
+        </section>
+        <aside>
+            <h2>Links externos relevantes</h2>
+            <ul>
+                <li>
+                    <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">
+                        Documentação MDN
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.w3.org" target="_blank" rel="noopener noreferrer">
+                        W3C
+                    </a>
+                </li>
+            </ul>
+        </aside>
+    </main>
+    <footer>Portal Técnico &copy;<time datetime="2026-03-02"> | 2 de Março de 2026</time></footer>
+    <a href="mailto:contato@email.com">
+        Fale conosco
+    </a>
+    <a href="#topo"><br>Voltar ao topo</a>
+</body>
+
+</html>
